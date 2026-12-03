@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "KeepOrDelete",
+    "slug": "keep-or-delete",
+    "scheme": "keepordelete",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0B0D",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.keepordelete.app"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "KeepOrDelete needs your photos so you can swipe through and clean them up. Nothing leaves your phone.",
+          "savePhotosPermission": "KeepOrDelete only deletes photos you confirm.",
+          "preventAutomaticLimitedAccessAlert": true
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
