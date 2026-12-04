@@ -1,0 +1,17 @@
+<type>(<scope>): <imperative summary, 50 chars max>
+
+Why: <the problem or goal, 1-2 lines>
+What:
+- <key change>
+- <key change>
+Test: <how it was verified: unit tests, typecheck, on device>
+
+Milestone #<n>: <item>
+Assisted-by: Claude Opus 5.5
+
+# type:  feat | fix | test | refactor | style | docs | chore
+# scope: core | swipe | review | stats | filters | media | ui | app
+# Milestones: #0 Setup  #1 Load photos  #2 Card UI  #3 Swipe
+#             #4 Delete queue  #5 Undo  #6 Persistence  #7 Stats
+#             #8 Filters  #9 Polish
+# Drop the Assisted-by line on commits you write yourself.
