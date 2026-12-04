@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#0B0B0D"/>
+  <!-- Two tilted cards: red (delete) behind-left, green (keep) front-right -->
+  <g transform="rotate(-10 512 512)">
+    <rect x="200" y="240" width="400" height="540" rx="56" fill="#1F1F22" stroke="#FF453A" stroke-width="22"/>
+    <path d="M276 452 L388 564 M388 452 L276 564" stroke="#FF453A" stroke-width="44" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(8 512 512)">
+    <rect x="420" y="252" width="400" height="540" rx="56" fill="#161618" stroke="#30D158" stroke-width="22"/>
+    <path d="M508 532 L588 612 L738 452" stroke="#30D158" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+</svg>
