@@ -4,6 +4,7 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
+    "setup": "npm install && expo install expo-router expo-media-library expo-image expo-file-system expo-status-bar expo-constants expo-linking expo-splash-screen @expo/vector-icons react react-native react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-worklets @react-native-async-storage/async-storage && expo install typescript @types/react -- --save-dev",
     "start": "expo start",
     "start:tunnel": "expo start --tunnel",
     "align": "expo install --fix",
@@ -12,27 +13,13 @@
     "check": "npm run typecheck && npm test"
   },
   "dependencies": {
-    "@react-native-async-storage/async-storage": "*",
-    "expo": "~57.0.24",
-    "expo-constants": "~57.0.0",
-    "expo-file-system": "~57.0.0",
-    "expo-image": "~57.0.0",
-    "expo-linking": "~57.0.0",
-    "expo-media-library": "~57.0.0",
-    "expo-router": "~57.0.0",
-    "expo-status-bar": "~57.0.0",
-    "react": "*",
-    "react-native": "*",
-    "react-native-gesture-handler": "*",
-    "react-native-reanimated": "*",
-    "react-native-safe-area-context": "*",
-    "react-native-screens": "*",
-    "react-native-worklets": "*"
+    "expo": "~58.0.0"
   },
   "devDependencies": {
-    "@types/node": "*",
-    "@types/react": "*",
-    "tsx": "^4.19.0",
-    "typescript": "*"
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.0"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }

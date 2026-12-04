@@ -3,7 +3,7 @@
  * Also links to Stats and holds the "show kept photos again" reset.
  */
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { filterLabel, monthLabel, recentMonths, sameFilter } from '@/core/filters';
@@ -16,6 +16,7 @@ const MONTHS_SHOWN = 24;
 
 export default function FiltersScreen() {
   const { state, setFilter, dispatch } = useSession();
+  const router = useRouter();
 
   function choose(filter: Filter) {
     if (!sameFilter(filter, state.filter)) setFilter(filter);
@@ -36,7 +37,11 @@ export default function FiltersScreen() {
   const months = recentMonths(Date.now(), MONTHS_SHOWN);
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.content}
+      contentInsetAdjustmentBehavior="automatic"
+    >
       <Section title="Quick">
         {QUICK.map((f) => (
           <Row key={f.kind} label={filterLabel(f)} selected={sameFilter(f, state.filter)} onPress={() => choose(f)} />

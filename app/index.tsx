@@ -5,7 +5,7 @@
  * the trash count on the right (tap to review). Gestures do everything else.
  */
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useCallback, type ReactNode } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -22,6 +22,7 @@ import { colors, space, type } from '@/ui/theme';
 export default function SwipeScreen() {
   const { state, dispatch, hydrated, permission, requestPermission, loading, loadError, retryLoad } =
     useSession();
+  const router = useRouter();
 
   const queue = selectQueue(state);
   const trashCount = Object.keys(state.trash).length;
@@ -108,6 +109,7 @@ function Body(props: {
   children: ReactNode;
 }) {
   const { permission } = props;
+  const router = useRouter();
 
   if (!permission || !props.ready) return <Spinner />;
 

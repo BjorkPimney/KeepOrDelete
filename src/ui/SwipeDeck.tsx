@@ -5,9 +5,10 @@
  * How the drag works:
  *   - Reanimated "shared values" (x, y) live on the UI thread, so the card
  *     follows your finger at full frame rate even if JavaScript is busy.
- *   - The gesture callbacks are "worklets": small functions that also run on
- *     the UI thread. They can't call React code directly, so when a swipe
- *     commits we hop back with scheduleOnRN(onDecide, ...).
+ *   - usePanGesture (Gesture Handler 3) runs its callbacks on the UI thread
+ *     too; with Reanimated installed they become worklets automatically.
+ *     Worklets can't call React code directly, so when a swipe commits we
+ *     hop back to the JS thread with scheduleOnRN(onDecide, ...).
  *   - The card flies off first, *then* we record the decision. Recording it
  *     removes the card from the queue, so doing it earlier would make the
  *     card vanish mid-animation.
@@ -16,7 +17,7 @@
  * shared values starting at 0 instead of inheriting the old card's position.
  */
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
   Extrapolation,
   interpolate,
@@ -50,6 +51,8 @@ export function SwipeDeck({ queue, onDecide }: Props) {
   );
 }
 
+const SPRING = { damping: 18, stiffness: 220 };
+
 function TopCard({ photo, onDecide }: { photo: Photo; onDecide: Props['onDecide'] }) {
   const { width } = useWindowDimensions();
   const x = useSharedValue(0);
@@ -58,34 +61,36 @@ function TopCard({ photo, onDecide }: { photo: Photo; onDecide: Props['onDecide'
   const done = useSharedValue(false);
 
   const commitDistance = width * swipe.commitFraction;
+  const photoId = photo.id;
 
-  const pan = Gesture.Pan()
-    .onUpdate((e) => {
+  const pan = usePanGesture({
+    onUpdate: (e) => {
       if (done.value) return;
       x.value = e.translationX;
       y.value = e.translationY;
-    })
-    .onEnd((e) => {
+    },
+    onDeactivate: (e) => {
       if (done.value) return;
       const flicked = Math.abs(e.velocityX) > swipe.commitVelocity;
-      const far = Math.abs(x.value) > commitDistance;
+      const far = Math.abs(e.translationX) > commitDistance;
       // A flick only counts in the direction you're already dragging, so a
       // drag right that ends with a small jerk left doesn't delete.
-      const sameDirection = Math.sign(e.velocityX) === Math.sign(x.value);
-      if (far || (flicked && sameDirection)) {
+      const sameDirection = Math.sign(e.velocityX) === Math.sign(e.translationX);
+      if (!e.canceled && (far || (flicked && sameDirection))) {
         done.value = true;
-        const dir = Math.sign(x.value) || Math.sign(e.velocityX);
+        const dir = Math.sign(e.translationX) || Math.sign(e.velocityX);
         const decision: Decision = dir > 0 ? 'keep' : 'delete';
         x.value = withTiming(dir * width * 1.5, { duration: swipe.flyOutMs }, (finished) => {
-          if (finished) scheduleOnRN(onDecide, photo.id, decision);
+          if (finished) scheduleOnRN(onDecide, photoId, decision);
         });
-        y.value = withTiming(y.value + e.velocityY * 0.1, { duration: swipe.flyOutMs });
+        y.value = withTiming(e.translationY + e.velocityY * 0.1, { duration: swipe.flyOutMs });
       } else {
-        // Not far enough: spring back to the middle.
-        x.value = withSpring(0, { damping: 18, stiffness: 220 });
-        y.value = withSpring(0, { damping: 18, stiffness: 220 });
+        // Not far enough (or the touch was interrupted): spring back.
+        x.value = withSpring(0, SPRING);
+        y.value = withSpring(0, SPRING);
       }
-    });
+    },
+  });
 
   const cardStyle = useAnimatedStyle(() => ({
     transform: [

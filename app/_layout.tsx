@@ -25,6 +25,9 @@ export default function RootLayout() {
             headerStyle: { backgroundColor: colors.bg },
             headerTintColor: colors.text,
             headerShadowVisible: false,
+            // iOS 26 headers are see-through by default and let content slide
+            // under them. A solid header keeps the dark look and the layout simple.
+            headerTransparent: false,
             contentStyle: { backgroundColor: colors.bg },
           }}
         >

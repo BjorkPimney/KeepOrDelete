@@ -16,7 +16,11 @@ export default function StatsScreen() {
   const deleteRate = decided > 0 ? Math.round((deleted / decided) * 100) : 0;
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.content}
+      contentInsetAdjustmentBehavior="automatic"
+    >
       <View style={styles.hero}>
         <Text style={type.caption}>Storage freed</Text>
         <Text style={styles.heroNumber}>{formatBytes(bytesFreed)}</Text>
