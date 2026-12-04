@@ -68,28 +68,6 @@ Key ideas, each explained in comments in the code:
 - **Batch delete.** One `deleteAssetsAsync` call means one iOS prompt for the whole batch. Sizes are measured first, so the app can report the storage it freed.
 - **Defensive persistence.** Saved data carries a version number, and each field is checked when it loads. Corrupt entries are dropped, and the app never crashes on bad saved data.
 
-## Commit messages
-
-Each commit follows the template in `.gitmessage`. To use it yourself:
-
-```powershell
-git config commit.template .gitmessage
-```
-
-```
-<type>(<scope>): <imperative summary, ≤ 50 chars>
-
-Why: <the problem or goal>
-What:
-- <key change>
-Test: <how it was verified>
-
-Milestone #<n>: <item>
-Assisted-by: Claude Opus 5.5
-```
-
-Types: `feat`, `fix`, `test`, `refactor`, `style`, `docs`, `chore`. Scopes: `core`, `swipe`, `review`, `stats`, `filters`, `media`, `ui`, `app`.
-
 ## Known limitations
 
 - **Expo Go shows its own icon.** The custom icon and splash only appear in a standalone or development build.
