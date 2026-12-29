@@ -7,7 +7,6 @@ What:
 Test: <how it was verified: unit tests, typecheck, on device>
 
 Milestone #<n>: <item>
-Assisted-by: Claude Opus 5.5
 
 # type:  feat | fix | test | refactor | style | docs | chore
 # scope: core | swipe | review | stats | filters | media | ui | app
