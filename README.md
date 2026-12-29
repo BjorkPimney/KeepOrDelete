@@ -76,9 +76,9 @@ Key ideas, each explained in comments in the code:
 - **iCloud-only photos** aren't downloaded just to measure their size, so "storage freed" can undercount. The result screen tells you how many photos it couldn't measure.
 - **Large batches.** Deleting hundreds of photos at once can take several seconds while sizes are measured.
 
-## First on-device check
+## On-device checklist
 
-The core logic is unit-tested. The screens were written against the SDK 58 APIs, but they haven't been run on a phone yet. On your first run, check:
+The core logic is unit-tested, and the app runs on an iPhone in Expo Go. This full pass hasn't been completed yet:
 
 - [ ] Permission prompt appears; "Allow photo access" works
 - [ ] Cards load newest first; dragging tilts the card and shows the stamps
